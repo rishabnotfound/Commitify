@@ -6,6 +6,76 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Footer } from '@/components/Footer';
 
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What is Commitify?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Commitify is a free web app that lets developers design their GitHub contribution graph visually. You click dates on a calendar and Commitify generates real backdated commits pushed to a dedicated repository on your GitHub account.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is Commitify free?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Commitify is free, open-source (MIT licensed), and requires only a GitHub OAuth sign-in.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How does Commitify store my GitHub token?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Your GitHub OAuth access token is encrypted with AES-256-GCM using a per-record salt and IV before being stored in MongoDB. Tokens are never returned to the client.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Does Commitify actually change my GitHub contribution graph?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Commitify creates real Git commits with backdated author dates and pushes them to a dedicated repository, which GitHub then counts on your public contribution graph.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Who created Commitify?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Commitify was created by Rishab Gautam (@rishabnotfound), Co-Founder and DevOps Engineer at Nept Cloud. Portfolio: https://rishab.cv',
+      },
+    },
+  ],
+};
+
+const howToLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to shape your GitHub contribution graph with Commitify',
+  description: 'Design a custom GitHub contribution graph in three steps.',
+  totalTime: 'PT2M',
+  supply: [{ '@type': 'HowToSupply', name: 'A GitHub account' }],
+  tool: [{ '@type': 'HowToTool', name: 'Web browser' }],
+  step: [
+    { '@type': 'HowToStep', position: 1, name: 'Sign in with GitHub', text: 'Click "Continue with GitHub" and authorize Commitify via OAuth.' },
+    { '@type': 'HowToStep', position: 2, name: 'Design your graph', text: 'Click dates on the visual editor to place commits and preview the pattern.' },
+    { '@type': 'HowToStep', position: 3, name: 'Sync to GitHub', text: 'Commitify generates backdated commits and pushes them to a dedicated repository on your account.' },
+  ],
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://commitify.site' },
+  ],
+};
+
 // Mock contribution graph for preview
 function ContributionPreview() {
   const weeks = 20;
@@ -43,6 +113,9 @@ function ContributionPreview() {
 export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col relative overflow-hidden">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       {/* Background gradient */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-neon-green-500/10 rounded-full blur-[120px]" />
@@ -190,6 +263,36 @@ export default function HomePage() {
             description="Changes reflect instantly"
           />
         </motion.div>
+
+        {/* FAQ */}
+        <motion.section
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.7 }}
+          className="mt-24 max-w-3xl mx-auto w-full"
+          aria-labelledby="faq-heading"
+        >
+          <h2 id="faq-heading" className="text-2xl font-bold text-white text-center mb-8">
+            Frequently Asked Questions
+          </h2>
+          <div className="space-y-3">
+            {[
+              { q: 'What is Commitify?', a: 'Commitify is a free web app that lets developers design their GitHub contribution graph visually. You click dates on a calendar and Commitify generates real backdated commits pushed to a dedicated repository on your GitHub account.' },
+              { q: 'Is Commitify free?', a: 'Yes. Commitify is free, open-source (MIT licensed), and requires only a GitHub OAuth sign-in.' },
+              { q: 'How does Commitify store my GitHub token?', a: 'Your GitHub OAuth access token is encrypted with AES-256-GCM using a per-record salt and IV before being stored in MongoDB. Tokens are never returned to the client.' },
+              { q: 'Does Commitify actually change my GitHub contribution graph?', a: 'Yes. Commitify creates real Git commits with backdated author dates and pushes them to a dedicated repository, which GitHub then counts on your public contribution graph.' },
+              { q: 'Who created Commitify?', a: 'Commitify was created by Rishab Gautam (@rishabnotfound), Co-Founder and DevOps Engineer at Nept Cloud.' },
+            ].map((item) => (
+              <details key={item.q} className="liquid-glass rounded-xl p-4 group">
+                <summary className="cursor-pointer text-white font-medium text-sm list-none flex items-center justify-between">
+                  <span>{item.q}</span>
+                  <span className="text-neon-green-400 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+                </summary>
+                <p className="text-white/60 text-sm mt-3 leading-relaxed">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </motion.section>
       </main>
 
       <Footer />

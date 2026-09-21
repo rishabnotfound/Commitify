@@ -38,11 +38,15 @@ export function Footer() {
 
           {/* Copyright & Made with */}
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-xs text-white/30">
+            <Link href="/about" className="hover:text-white/50 transition-colors">
+              About
+            </Link>
+            <span className="hidden sm:inline text-white/10">•</span>
             <Link href="/terms" className="hover:text-white/50 transition-colors">
               Terms
             </Link>
             <span className="hidden sm:inline text-white/10">•</span>
-            <span>© {new Date().getFullYear()} Commitify</span>
+            <span>© {new Date().getFullYear()} Commitify · by <a href="https://rishab.cv" target="_blank" rel="noopener noreferrer me" className="hover:text-white/60 transition-colors">Rishab Gautam</a></span>
             <span className="hidden sm:inline text-white/10">•</span>
             <span className="flex items-center gap-1">
               Made with <Heart className="w-3 h-3 text-red-400 fill-red-400" />

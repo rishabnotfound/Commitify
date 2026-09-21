@@ -1,0 +1,42 @@
+# Commitify
+
+> Commitify is a free, open-source (MIT) web app that lets developers design and automate their GitHub contribution graph. Users sign in with GitHub OAuth, click dates on a visual editor, and Commitify generates real backdated commits pushed to a dedicated repository. Contribution tokens are AES-256-GCM encrypted at rest.
+
+Site: https://commitify.site
+Repo: https://github.com/rishabnotfound/Commitify
+License: MIT
+Author: Rishab Gautam (https://rishab.cv)
+
+## Pages
+
+- [Home](https://commitify.site/): Landing page, feature overview, GitHub OAuth sign-in.
+- [About the Creator](https://commitify.site/about): Rishab Gautam — creator of Commitify, Co-Founder & DevOps Engineer at Nept Cloud.
+- [Terms of Service](https://commitify.site/terms): Usage terms, risk disclosure, and data handling.
+
+## Features
+
+- Visual contribution graph editor — click dates to place commits.
+- Backdated commit generation with arbitrary author dates.
+- GitHub OAuth authentication.
+- Real-time GitHub profile sync via dedicated repository.
+- AES-256-GCM encrypted access token storage (per-record salt + IV).
+
+## Tech Stack
+
+Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, Framer Motion, MongoDB, Node.js crypto (AES-256-GCM).
+
+## Creator
+
+Rishab Gautam (@rishabnotfound) — Software developer and entrepreneur based in Delhi, India. Born 22 January 2007. Co-Founder & DevOps Engineer at Nept Cloud.
+
+- Portfolio: https://rishab.cv
+- Nept Cloud profile: https://nept.cloud/rishab-gautam
+- GitHub: https://github.com/rishabnotfound
+- LinkedIn: https://linkedin.com/in/rishabnotfound
+- X: https://x.com/rishabnotfound
+- YouTube: https://youtube.com/@rishabnotfound
+
+## Optional
+
+- [Sitemap](https://commitify.site/sitemap.xml)
+- [Robots](https://commitify.site/robots.txt)
