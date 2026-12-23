@@ -9,6 +9,11 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      { source: '/about', destination: '/rishab-gautam', permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

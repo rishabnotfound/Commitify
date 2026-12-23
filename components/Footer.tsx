@@ -38,7 +38,7 @@ export function Footer() {
 
           {/* Copyright & Made with */}
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-xs text-white/30">
-            <Link href="/about" className="hover:text-white/50 transition-colors">
+            <Link href="/rishab-gautam" className="hover:text-white/50 transition-colors">
               About
             </Link>
             <span className="hidden sm:inline text-white/10">•</span>

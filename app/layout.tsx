@@ -61,10 +61,10 @@ const SITE = 'https://commitify.site';
 
 const creator = {
   '@type': 'Person',
-  '@id': `${SITE}/about#rishab`,
+  '@id': `${SITE}/rishab-gautam#rishab`,
   name: 'Rishab Gautam',
   alternateName: 'rishabnotfound',
-  url: `${SITE}/about`,
+  url: `${SITE}/rishab-gautam`,
   birthDate: '2007-01-22',
   jobTitle: 'Co-Founder & DevOps Engineer',
   worksFor: { '@type': 'Organization', name: 'Nept Cloud', url: 'https://nept.cloud' },
