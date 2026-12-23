@@ -15,20 +15,11 @@ export default function GraphEditorPage() {
 
   const fetchData = useCallback(async () => {
     try {
-      const [contribRes, userRes] = await Promise.all([
-        fetch('/api/contributions'),
-        fetch('/api/user')
-      ]);
-
+      const contribRes = await fetch('/api/contributions');
       if (!contribRes.ok) throw new Error('Failed to fetch contributions');
-
       const contribData = await contribRes.json();
       setContributions(contribData.contributions);
-
-      if (userRes.ok) {
-        const userData = await userRes.json();
-        setTermsAccepted(userData.user?.termsAccepted || false);
-      }
+      setTermsAccepted(localStorage.getItem('terms_accepted') === '1');
     } catch (error) {
       toast.error('Failed to load data');
       console.error(error);

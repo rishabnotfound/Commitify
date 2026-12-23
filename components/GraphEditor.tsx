@@ -92,14 +92,10 @@ export function GraphEditor({ initialWeeks, termsAccepted: initialTermsAccepted 
   const handleAcceptTerms = async () => {
     setIsAcceptingTerms(true);
     try {
-      const response = await fetch('/api/terms', { method: 'POST' });
-      if (!response.ok) throw new Error('Failed to save');
+      localStorage.setItem('terms_accepted', '1');
       setTermsAccepted(true);
       setShowTermsModal(false);
-      // Now proceed with generation
       await generateCommits();
-    } catch {
-      toast.error('Failed to save preference');
     } finally {
       setIsAcceptingTerms(false);
     }

@@ -31,7 +31,7 @@ const faqLd = {
       name: 'How does Commitify store my GitHub token?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Your GitHub OAuth access token is encrypted with AES-256-GCM using a per-record salt and IV before being stored in MongoDB. Tokens are never returned to the client.',
+        text: 'Your GitHub OAuth access token is encrypted with AES-256-GCM using a per-request salt and IV and stored in a server-set httpOnly cookie. There is no database, and the token is never readable by browser JavaScript.',
       },
     },
     {
@@ -279,7 +279,7 @@ export default function HomePage() {
             {[
               { q: 'What is Commitify?', a: 'Commitify is a free web app that lets developers design their GitHub contribution graph visually. You click dates on a calendar and Commitify generates real backdated commits pushed to a dedicated repository on your GitHub account.' },
               { q: 'Is Commitify free?', a: 'Yes. Commitify is free, open-source (MIT licensed), and requires only a GitHub OAuth sign-in.' },
-              { q: 'How does Commitify store my GitHub token?', a: 'Your GitHub OAuth access token is encrypted with AES-256-GCM using a per-record salt and IV before being stored in MongoDB. Tokens are never returned to the client.' },
+              { q: 'How does Commitify store my GitHub token?', a: 'Your GitHub OAuth access token is encrypted with AES-256-GCM and stored in a server-set httpOnly cookie. There is no database, and browser JavaScript cannot read it.' },
               { q: 'Does Commitify actually change my GitHub contribution graph?', a: 'Yes. Commitify creates real Git commits with backdated author dates and pushes them to a dedicated repository, which GitHub then counts on your public contribution graph.' },
               { q: 'Who created Commitify?', a: 'Commitify was created by Rishab Gautam (@rishabnotfound), Co-Founder and DevOps Engineer at Nept Cloud.' },
             ].map((item) => (
